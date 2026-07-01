@@ -1,0 +1,20 @@
+# --- ingestion + retrieval (Phase: Days 1-2) ---
+trafilatura>=1.8            # clean text extraction from EUR-Lex HTML
+sentence-transformers>=3.0  # bge-m3 embeddings + bge reranker
+rank-bm25>=0.2.2            # lexical half of hybrid retrieval
+psycopg[binary]>=3.2       # Postgres client
+pgvector>=0.3.0            # pgvector adapter
+python-dotenv>=1.0
+pydantic>=2.7
+
+# --- agent + serving (Phase: Days 3-4) ---
+langgraph>=0.2
+litellm>=1.44              # one interface over Gemini + Groq free tiers
+fastapi>=0.114
+uvicorn>=0.30
+
+# --- eval (Phase: Days 9-11) ---
+ragas>=0.2
+deepeval>=1.0
+# NOTE: promptfoo (CI gate, Days 12-13) is an npm package, not pip:
+#   npm install -g promptfoo
